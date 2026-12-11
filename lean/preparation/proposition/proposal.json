@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, set $m=2n+1$ and define",
+      "id": "index-and-modulus",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →\n    let m := 2 * n + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)=\\sum_{k=1}^{4n+2}\\bigl(k^{4n+1}\\bmod m\\bigr).",
+      "id": "inclusive-residue-sum",
+      "lean_fragment": "let a := (Finset.Icc 1 (4 * n + 2)).sum (fun k => k ^ (4 * n + 1) % m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Ferreira’s conjecture states that if $m$ is not squarefree, then",
+      "id": "nonsquarefree-antecedent",
+      "lean_fragment": "¬ Squarefree m → ∀ x : ℕ, 0 < x → a ≠ x * (x - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)\\ne x(x-1)\\qquad\\text{for every positive integer }x.",
+      "id": "universal-product-exclusion",
+      "lean_fragment": "∀ x : ℕ, 0 < x → a ≠ x * (x - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e4882fe23ac506ce3e1d8966aca2e4a6fe67ea0c",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the sum of least nonnegative remainders with inclusive limits, starts at index one and requires exclusion of every such product under the nonsquarefree hypothesis.",
+      "credit": "Rui Ferreira authored OEIS entry A399232, dated August 23, 2026. The conjecture is the final clause of the second comment in revision twenty-three, dated September 1, 2026.",
+      "motivation": "For an odd modulus divisible by a prime square, Ferreira asks whether the prescribed odd-power residue sum can ever be the product of two consecutive integers with positive larger factor.",
+      "statement": "For each integer $n\\ge 1$, set $m=2n+1$ and define\n$$\na(n)=\\sum_{k=1}^{4n+2}\\bigl(k^{4n+1}\\bmod m\\bigr).\n$$\nFerreira’s conjecture states that if $m$ is not squarefree, then\n$$\na(n)\\ne x(x-1)\\qquad\\text{for every positive integer }x.\n$$",
+      "title": "Rui Ferreira’s conjecture on products of consecutive integers in OEIS A399232"
+    },
+    "zh": {
+      "contribution": "形式命题从下标一开始，按包括两端的区间累加最小非负余数，并在模数含有素数平方因子时排除所有这样的乘积。",
+      "credit": "鲁伊·费雷拉是整数数列在线百科全书条目 A399232 的署名作者，作者行日期为二〇二六年八月二十三日。猜想见同年九月一日第二十三版第二条评注的末句。",
+      "motivation": "对被某个素数的平方整除的奇模数，费雷拉询问指定的奇次幂余数和是否可能写成较大因子为正整数的相邻整数乘积。",
+      "statement": "对每个整数 $n\\ge 1$，令 $m=2n+1$，并定义\n$$\na(n)=\\sum_{k=1}^{4n+2}\\bigl(k^{4n+1}\\bmod m\\bigr).\n$$\n费雷拉的猜想断言，若 $m$ 含有平方因子，则\n$$\na(n)\\ne x(x-1)\\qquad\\text{对每个正整数 }x.\n$$",
+      "title": "鲁伊·费雷拉关于 OEIS A399232 中相邻整数乘积的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045328-610C-FerreiraNonsquarefreeModuliExcludeConsecutiveProducts",
+  "review_scope": {
+    "boundary_cases": "Index one is included and its squarefree modulus makes the antecedent false. Index four is the first eligible index. The positive factor one is included and gives product zero.",
+    "correspondence": {
+      "conclusion": "For every positive integer larger factor, the residue sum differs from the product of that integer and its immediate predecessor.",
+      "correspondence": "The natural index and lower-bound guard retain the offset. A closed finset and natural remainder implement the sum. The nonsquarefree guard and universal positive-factor inequality express the second comment’s final clause in its stated direction.",
+      "definitions": "At each positive index the modulus is twice the index plus one. The residue sum runs from one through four times the index plus two and takes the least nonnegative remainder of each base to the power four times the index plus one.",
+      "hypotheses": "The product exclusion applies at each index where the associated odd modulus has a prime-square divisor. The candidate larger factor is required to be a positive integer.",
+      "reviewer": "site-review-jEYBOoyIf1lc98CvgV_PClIGxrNs6p1Vzwng7hps7Q4",
+      "scope": "The target covers every index from one onward subject to the stated modulus hypothesis. The radical identity in the first comment and the squarefree characterization in the first part of the second comment have their own source coordinates.",
+      "source_statement": "OEIS A399232 revision twenty-three states the target in the last clause of its second comment. The name and offset specify the sequence and the starting index."
+    },
+    "dependencies": "Mathlib supplies finite interval sums, natural remainders and squarefreeness. The frozen proposition states the source directly using those definitions.",
+    "domains": "The index, modulus, summation variable, residue sum and candidate factor are natural numbers. Positive candidate factors make natural predecessor agree with integer subtraction.",
+    "nonvacuity": "Index four gives modulus nine, an odd modulus divisible by the square of three. The OEIS data give residue sum fifty-four at that index, so the hypothesis is attained.",
+    "preparer": "site-publication-e4882fe23ac506ce3e1d8966aca2e4a6fe67ea0c",
+    "reviewer": "site-review-jEYBOoyIf1lc98CvgV_PClIGxrNs6p1Vzwng7hps7Q4",
+    "source_sha256": "70e63d65ac95d004aaefa5d9675acf66e45ebf7f7be4f4c4d727940b5ff17602",
+    "target_digest": "d9fefd6df4109ee82109528e8fe7c88f7216a0476ed0c8e42ca7c376d1764d6e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rui Ferreira"
+    ],
+    "locator": "OEIS entry A399232, revision 23, final clause of the second comment. The name and offset fields define the sequence and its starting index.",
+    "path": "README.md",
+    "prior_credit": "Rui Ferreira is credited as the author of the OEIS entry dated August 23, 2026. The source is published by the OEIS Foundation Inc. under Creative Commons Attribution ShareAlike 4.0.",
+    "revision": "e4882fe23ac506ce3e1d8966aca2e4a6fe67ea0c",
+    "sha256": "70e63d65ac95d004aaefa5d9675acf66e45ebf7f7be4f4c4d727940b5ff17602"
+  },
+  "source_digest": "70e63d65ac95d004aaefa5d9675acf66e45ebf7f7be4f4c4d727940b5ff17602",
+  "sources": {
+    "README.md": {
+      "sha256": "70e63d65ac95d004aaefa5d9675acf66e45ebf7f7be4f4c4d727940b5ff17602"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    let m := 2 * n + 1\n    let a := (Finset.Icc 1 (4 * n + 2)).sum (fun k => k ^ (4 * n + 1) % m)\n    ¬ Squarefree m → ∀ x : ℕ, 0 < x → a ≠ x * (x - 1)\n",
+    "state": "preparing",
+    "target_digest": "d9fefd6df4109ee82109528e8fe7c88f7216a0476ed0c8e42ca7c376d1764d6e"
+  },
+  "target_id": "proposition"
+}
