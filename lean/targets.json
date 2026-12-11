@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-045328-610C-FerreiraNonsquarefreeModuliExcludeConsecutiveProducts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, set $m=2n+1$ and define\n$$\na(n)=\\sum_{k=1}^{4n+2}\\bigl(k^{4n+1}\\bmod m\\bigr).\n$$\nFerreira’s conjecture states that if $m$ is not squarefree, then\n$$\na(n)\\ne x(x-1)\\qquad\\text{for every positive integer }x.\n$$",
+          "title": "Rui Ferreira’s conjecture on products of consecutive integers in OEIS A399232",
+          "value": "The conjecture asks whether sums of odd-power remainders for every odd modulus with a squared prime factor avoid all products of two consecutive integers with positive larger factor."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，令 $m=2n+1$，并定义\n$$\na(n)=\\sum_{k=1}^{4n+2}\\bigl(k^{4n+1}\\bmod m\\bigr).\n$$\n费雷拉的猜想断言，若 $m$ 含有平方因子，则\n$$\na(n)\\ne x(x-1)\\qquad\\text{对每个正整数 }x.\n$$",
+          "title": "鲁伊·费雷拉关于 OEIS A399232 中相邻整数乘积的猜想",
+          "value": "这一猜想询问，对每个含有素数平方因子的奇模数，相应的奇次幂余数和是否都无法写成较大因子为正整数的相邻整数乘积。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rui Ferreira"
+        ],
+        "locator": "OEIS entry A399232, revision 23, final clause of the second comment. The name and offset fields define the sequence and its starting index.",
+        "path": "README.md",
+        "prior_credit": "Rui Ferreira is credited as the author of the OEIS entry dated August 23, 2026. The source is published by the OEIS Foundation Inc. under Creative Commons Attribution ShareAlike 4.0.",
+        "revision": "e4882fe23ac506ce3e1d8966aca2e4a6fe67ea0c",
+        "sha256": "70e63d65ac95d004aaefa5d9675acf66e45ebf7f7be4f4c4d727940b5ff17602"
+      },
+      "state": "preparing",
+      "target_digest": "d9fefd6df4109ee82109528e8fe7c88f7216a0476ed0c8e42ca7c376d1764d6e"
+    }
+  }
 }
