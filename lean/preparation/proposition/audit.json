@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index one gives modulus three. It lies in the sequence domain and the subsequent nonsquarefree condition filters it out.",
+      "clause": "index-and-modulus",
+      "conclusion": "This clause sets the index and modulus for the product exclusion later in the same implication.",
+      "definitions": "The let binding is the same twice-the-index-plus-one modulus introduced at the start of the second comment.",
+      "dependencies": "Natural addition and multiplication define the modulus from the index. The bound ensures the modulus is at least three.",
+      "hypotheses": "The lower bound is the only index restriction before the nonsquarefree modulus test in the target.",
+      "nonvacuity": "Index four satisfies the offset and gives modulus nine, which also satisfies the later prime-square divisibility condition.",
+      "quantifiers": "The universal natural index with a lower bound of one covers precisely the integers beginning at the source offset.",
+      "scope_and_credit": "The offset comes from Ferreira’s OEIS entry and the modulus notation comes from the opening of its second comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closed interval includes both endpoints. The upper endpoint is twice the modulus and contributes its zero remainder.",
+      "clause": "inclusive-residue-sum",
+      "conclusion": "The sum in this let binding is exactly the sequence value to be compared with the candidate product.",
+      "definitions": "The exponent is four times the index plus one. Each summand is its power’s least nonnegative remainder modulo the indicated odd modulus.",
+      "dependencies": "The finite closed natural interval, its sum and natural remainder give the sequence formula directly from the source name field.",
+      "hypotheses": "The index lower bound makes the modulus positive, so natural remainder has the intended least nonnegative interpretation.",
+      "nonvacuity": "The interval contains the base one and its remainder is one at every admitted index, so the sum is positive.",
+      "quantifiers": "For each index the finite sum includes every natural base from one through four times that index plus two.",
+      "scope_and_credit": "The defining name field of Ferreira’s entry fixes both bounds, the exponent and the modulus for this sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulus three at index one is squarefree. Modulus nine at index four is the first odd modulus in the sequence with a prime-square divisor.",
+      "clause": "nonsquarefree-antecedent",
+      "conclusion": "The implication runs from the nonsquarefree modulus to exclusion of consecutive products, matching the source condition.",
+      "definitions": "At a positive odd natural modulus, failure of squarefreeness means divisibility by the square of some prime, the condition defining A053850.",
+      "dependencies": "The modulus is the positive natural value given by the previous binding, so Mathlib squarefreeness tests the required integer property.",
+      "hypotheses": "The target assumes failure of squarefreeness before requiring the inequality for positive candidate factors.",
+      "nonvacuity": "Modulus nine is divisible by the square of three and therefore activates the conclusion at index four.",
+      "quantifiers": "The squarefreeness test applies to the associated modulus at each index covered by the initial universal quantifier.",
+      "scope_and_credit": "Ferreira identifies A053850 in the final clause of the second comment, which is the precise location of this antecedent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate one remains in scope with product zero. The summand at base one makes the residue sum positive.",
+      "clause": "universal-product-exclusion",
+      "conclusion": "The residue sum is unequal to the product of the candidate factor and its predecessor for every candidate in that domain.",
+      "definitions": "The product uses the candidate and its predecessor. On positive naturals, the Lean predecessor agrees with the integer predecessor.",
+      "dependencies": "The inequality uses the exact preceding sum and natural multiplication, with subtraction of one interpreted on positive factors.",
+      "hypotheses": "The inequality is under the existing index and nonsquarefree conditions and adds exactly the positive-factor restriction.",
+      "nonvacuity": "At index four the hypothesis holds and the listed residue sum is fifty-four. The product inequality is required there for all positive factors.",
+      "quantifiers": "At each eligible index the target quantifies over every natural candidate factor and requires it to be positive.",
+      "scope_and_credit": "The phrase any positive candidate comes from the last part of Ferreira’s second comment. The entry’s integer sequence and consecutive-product context determine the factor domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2c027e92d0d4047e8a1a4b25bada280bc977314007047802b22535c66509e18d",
+  "repository": "lean4human/L4H-20261211-045328-610C-FerreiraNonsquarefreeModuliExcludeConsecutiveProducts",
+  "reviewer_operation": "site-review-jEYBOoyIf1lc98CvgV_PClIGxrNs6p1Vzwng7hps7Q4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS name and offset give the full inclusive remainder sum and its first index. The second comment sets the odd modulus and expressly assigns the product exclusion to the nonsquarefree case for every positive candidate. Its integer sequence, exact-product wording and listed values support the positive integer interpretation used in the manuscript. Together these clauses account for the complete registered conjecture and attribute it to the entry’s sole named author, Rui Ferreira.",
+  "source_digest": "70e63d65ac95d004aaefa5d9675acf66e45ebf7f7be4f4c4d727940b5ff17602",
+  "target_id": "proposition"
+}
