@@ -24,6 +24,30 @@
           "value": "这一猜想询问，对每个含有素数平方因子的奇模数，相应的奇次幂余数和是否都无法写成较大因子为正整数的相邻整数乘积。"
         }
       },
+      "review": {
+        "boundary_cases": "Index one is included and its squarefree modulus makes the antecedent false. Index four is the first eligible index. The positive factor one is included and gives product zero.",
+        "correspondence": {
+          "conclusion": "For every positive integer larger factor, the residue sum differs from the product of that integer and its immediate predecessor.",
+          "correspondence": "The natural index and lower-bound guard retain the offset. A closed finset and natural remainder implement the sum. The nonsquarefree guard and universal positive-factor inequality express the second comment’s final clause in its stated direction.",
+          "definitions": "At each positive index the modulus is twice the index plus one. The residue sum runs from one through four times the index plus two and takes the least nonnegative remainder of each base to the power four times the index plus one.",
+          "hypotheses": "The product exclusion applies at each index where the associated odd modulus has a prime-square divisor. The candidate larger factor is required to be a positive integer.",
+          "reviewer": "site-review-jEYBOoyIf1lc98CvgV_PClIGxrNs6p1Vzwng7hps7Q4",
+          "scope": "The target covers every index from one onward subject to the stated modulus hypothesis. The radical identity in the first comment and the squarefree characterization in the first part of the second comment have their own source coordinates.",
+          "source_statement": "OEIS A399232 revision twenty-three states the target in the last clause of its second comment. The name and offset specify the sequence and the starting index."
+        },
+        "dependencies": "Mathlib supplies finite interval sums, natural remainders and squarefreeness. The frozen proposition states the source directly using those definitions.",
+        "domains": "The index, modulus, summation variable, residue sum and candidate factor are natural numbers. Positive candidate factors make natural predecessor agree with integer subtraction.",
+        "evidence": {
+          "audit_sha256": "d171fef82f816afb258e98dbdcd6ed914c5bfd818070651c4b20786ea6c98b16",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2c027e92d0d4047e8a1a4b25bada280bc977314007047802b22535c66509e18d"
+        },
+        "nonvacuity": "Index four gives modulus nine, an odd modulus divisible by the square of three. The OEIS data give residue sum fifty-four at that index, so the hypothesis is attained.",
+        "preparer": "site-publication-e4882fe23ac506ce3e1d8966aca2e4a6fe67ea0c",
+        "reviewer": "site-review-jEYBOoyIf1lc98CvgV_PClIGxrNs6p1Vzwng7hps7Q4",
+        "source_sha256": "70e63d65ac95d004aaefa5d9675acf66e45ebf7f7be4f4c4d727940b5ff17602",
+        "target_digest": "d9fefd6df4109ee82109528e8fe7c88f7216a0476ed0c8e42ca7c376d1764d6e"
+      },
       "source": {
         "authors": [
           "Rui Ferreira"
@@ -34,7 +58,7 @@
         "revision": "e4882fe23ac506ce3e1d8966aca2e4a6fe67ea0c",
         "sha256": "70e63d65ac95d004aaefa5d9675acf66e45ebf7f7be4f4c4d727940b5ff17602"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d9fefd6df4109ee82109528e8fe7c88f7216a0476ed0c8e42ca7c376d1764d6e"
     }
   }
